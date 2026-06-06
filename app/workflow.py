@@ -1,21 +1,23 @@
-from researcher import researcher_agent
-from auditor import auditor_agent
-from reporter import reporter_agent
+from app.researcher import researcher_agent
+from app.auditor import auditor_agent
 
-query = "KYC regulations"
 
-policy = """
-Our bank allows customer onboarding.
-"""
+class Workflow:
 
-# Get regulations
-regulations = researcher_agent(query)
+    def invoke(self, data):
 
-# Audit policy
-violations = auditor_agent(policy, regulations)
+        regulations = researcher_agent(
+            data["query"]
+        )
 
-# Generate report
-report = reporter_agent(violations)
+        report = auditor_agent(
+            data["policy"],
+            regulations
+        )
 
-print("\nCompliance Report:\n")
-print(report)
+        return {
+            "report": report
+        }
+
+
+workflow = Workflow()
