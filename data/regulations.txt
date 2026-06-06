@@ -1,0 +1,7 @@
+All customers must complete KYC verification.
+
+Transactions above $10,000 must be reported.
+
+Customer identification documents are mandatory.
+
+Suspicious transactions must be flagged immediately.
