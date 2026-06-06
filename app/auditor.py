@@ -1,7 +1,12 @@
-import requests
+import os
 import json
+import requests
 
-API_KEY = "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"
+from dotenv import load_dotenv
+
+load_dotenv()
+
+api_key = os.getenv("OPENROUTER_API_KEY")
 
 
 def auditor_agent(policy_text, regulations):
@@ -27,7 +32,7 @@ def auditor_agent(policy_text, regulations):
         url="https://openrouter.ai/api/v1/chat/completions",
 
         headers={
-            "Authorization": f"Bearer {API_KEY}",
+            "Authorization": f"Bearer {api_key}",
             "Content-Type": "application/json"
         },
 
